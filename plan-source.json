@@ -1,0 +1,509 @@
+{
+    "raceType": "Marathon",
+    "raceDistance": 26.2,
+    "workouts": [
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "Lactate threshold [[ 9 * multiplier|number:0 ]] [[ units ]] w/ [[ 4 * multiplier|number:0 ]] [[ units ]] @ 15K to half marathon pace",
+            "totalDistance": 9
+        },
+        {
+            "description": "Medium-long run [[ 11 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 11
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "General aerobic [[ 9 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 9
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Medium-long run [[ 15 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 15
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "General aerobic + speed [[ 8 * multiplier|number:0 ]] [[ units ]] w/ 10 x 100m strides",
+            "totalDistance": 8
+        },
+        {
+            "description": "Medium-long run [[ 12 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 12
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "General aerobic [[ 9 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 9
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Marathon pace run [[ 17 * multiplier|number:0 ]] [[ units ]] w/ [[ 8 * multiplier|number:0 ]] [[ units ]] @ marathon race pace",
+            "totalDistance": 17
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "Medium-long run [[11 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 11
+        },
+        {
+            "description": "Medium-long run [[13  * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 13
+        },
+        {
+            "description": "Recovery [[5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Lactate threshold [[9  * multiplier|number:0 ]] [[ units ]] w/ [[4  * multiplier|number:0 ]] [[ units ]] @ 15K to half marathon race pace",
+            "totalDistance": 9
+        },
+        {
+            "description": "Recovery [[5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Medium-long run [[15  * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 15
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "General aerobic + speed [[ 9 * multiplier|number:0 ]] [[ units ]] w/ 10 x 100 m strides",
+            "totalDistance": 9
+        },
+        {
+            "description": "Medium-long run [[ 14 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 14
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Medium-long run [[ 11 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 11
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Long run [[ 18 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 18
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "Lactate threshold [[ 9 * multiplier|number:0 ]] [[ units ]] w/ [[ 5 * multiplier|number:0 ]] [[ units ]] @ 15K to half marathon race pace",
+            "totalDistance": 9
+        },
+        {
+            "description": "Medium-long run [[ 14 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 14
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Medium-long run [[ 12 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 12
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Marathon pace run [[ 18* multiplier|number:0 ]] [[ units ]] w/ [[ 10 * multiplier|number:0 ]] [[ units ]] @ marathon race pace",
+            "totalDistance": 18
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "General aerobic + speed [[ 8 * multiplier|number:0 ]] [[ units ]] w/ 10 x 100m strides",
+            "totalDistance": 8
+        },
+        {
+            "description": "Medium-long run [[ 12 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 12
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "General aerobic [[ 10 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 10
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Medium-long run [[ 15 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 15
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "Lactate threshold [[ 10 * multiplier|number:0 ]] [[ units ]] w/ [[ 5 * multiplier|number:0 ]] [[ units ]] @ 15K to half marathon race pace",
+            "totalDistance": 10
+        },
+        {
+            "description": "Medium-long run [[ 14 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 14
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Medium-long run [[ 11 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 11
+        },
+        {
+            "description": "General aerobic + speed [[ 7 * multiplier|number:0 ]] [[ units ]] w/ 10 x 100m strides",
+            "totalDistance": 7
+        },
+        {
+            "description": "Long run 21 mi (34 km)",
+            "totalDistance": 21
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "Recovery [[ 6 * multiplier|number:0 ]] [[ units ]] a.m. [[ 4 * multiplier|number:0 ]] [[ units ]] p.m.",
+            "totalDistance": 10
+        },
+        {
+            "description": "Medium-long run [[ 14 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 14
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Lactate threshold [[ 11 * multiplier|number:0 ]] [[ units ]] w/ [[ 6 * multiplier|number:0 ]] [[ units ]] @ 15K to half marathon race pace",
+            "totalDistance": 11
+        },
+        {
+            "description": "Recovery [[ 6 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 6
+        },
+        {
+            "description": "Long run [[ 20 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 20
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "Recovery [[ 6 * multiplier|number:0 ]] [[ units ]] a.m. [[ 4 * multiplier|number:0 ]] [[ units ]] p.m.",
+            "totalDistance": 10
+        },
+        {
+            "description": "Medium-long run [[ 15 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 15
+        },
+        {
+            "description": "Recovery [[ 6 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 6
+        },
+        {
+            "description": "Medium-long run [[ 13 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 13
+        },
+        {
+            "description": "Recovery + speed [[ 7 * multiplier|number:0 ]] [[ units ]] w/ 6 x 100 m strides",
+            "totalDistance": 7
+        },
+        {
+            "description": "Marathon-pace run [[ 16 * multiplier|number:0 ]] [[ units ]] w/ [[ 12 * multiplier|number:0 ]] [[ units ]] @ marathon race pace",
+            "totalDistance": 16
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "General aerobic [[ 9 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 9
+        },
+        {
+            "description": "VO2Max [[ 9 * multiplier|number:0 ]] [[ units ]] w/ 6 x 800 m @ 5K race pace; jog 50 to 90% interval time between",
+            "totalDistance": 9
+        },
+        {
+            "description": "Recovery [[ 6 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 6
+        },
+        {
+            "description": "Medium-long run [[ 11 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 11
+        },
+        {
+            "description": "General aerobic + speed [[ 8 * multiplier|number:0 ]] [[ units ]] w/ 10 x 100m strides",
+            "totalDistance": 8
+        },
+        {
+            "description": "Medium-long run [[ 15 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 15
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "Recovery [[ 6 * multiplier|number:0 ]] [[ units ]] a.m. [[ 4 * multiplier|number:0 ]] [[ units ]] p.m.",
+            "totalDistance": 10
+        },
+        {
+            "description": "Medium-long run [[ 15 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 15
+        },
+        {
+            "description": "Recovery [[ 6 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 6
+        },
+        {
+            "description": "Lactate threshold [[ 12 * multiplier|number:0 ]] [[ units ]] w/ [[ 7 * multiplier|number:0 ]] [[ units ]] @ 15K to half marathon race pace",
+            "totalDistance": 12
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Long run [[ 22 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 22
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "VO2Max [[ 9 * multiplier|number:0 ]] [[ units ]] w/ 5 x 600 m @ 5K race pace; jog 50 to 90% interval time between",
+            "totalDistance": 9
+        },
+        {
+            "description": "Medium-long run [[ 14 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 14
+        },
+        {
+            "description": "Recovery + speed [[ 6 * multiplier|number:0 ]] [[ units ]] w/ 6 x 100 m strides a.m. [[ 4 * multiplier|number:0 ]] [[ units ]] p.m.",
+            "totalDistance": 10
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "8K-15K tune-up race (total 9-13 mi/14-21 km)",
+            "totalDistance": 9
+        },
+        {
+            "description": "Long run [[ 18 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 18
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "VO2Max [[ 10 * multiplier|number:0 ]] [[ units ]] w/ 6 x 1,000 m @ 5K race pace; jog 50 to 90% interval time between",
+            "totalDistance": 10
+        },
+        {
+            "description": "Medium-long run [[ 15 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 15
+        },
+        {
+            "description": "Recovery [[ 6 * multiplier|number:0 ]] [[ units ]] a.m. [[ 4 * multiplier|number:0 ]] [[ units ]] p.m.",
+            "totalDistance": 10
+        },
+        {
+            "description": "Medium-long run [[ 12 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 12
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Marathon-pace run [[ 18 * multiplier|number:0 ]] [[ units ]] w/ [[ 14 * multiplier|number:0 ]] [[ units ]] @ marathon race pace",
+            "totalDistance": 18
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "VO2Max [[ 9 * multiplier|number:0 ]] [[ units ]] w/ 5 x 600 m @ 5K race pace; jog 50 to 90% interval time between",
+            "totalDistance": 9
+        },
+        {
+            "description": "Medium-long run [[ 14 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 14
+        },
+        {
+            "description": "Recovery + speed [[ 6 * multiplier|number:0 ]] [[ units ]] w/ 6 x 100 m strides",
+            "totalDistance": 6
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "8K-15K tune-up race (total 9-13 mi/14-21 km)",
+            "totalDistance": 9
+        },
+        {
+            "description": "Long run [[ 17 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 17
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "Recovery [[ 6 * multiplier|number:0 ]] [[ units ]] a.m. [[ 4 * multiplier|number:0 ]] [[ units ]] p.m.",
+            "totalDistance": 10
+        },
+        {
+            "description": "VO2Max [[ 11 * multiplier|number:0 ]] [[ units ]] w/ 5 x 1,200 m @ 5K race pace; jog 50 to 90% interval time between",
+            "totalDistance": 11
+        },
+        {
+            "description": "Medium-long run [[ 14 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 14
+        },
+        {
+            "description": "General aerobic + speed [[ 8 * multiplier|number:0 ]] [[ units ]] w/ 8 x 100 m strides",
+            "totalDistance": 8
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Long run [[ 20 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 20
+        },
+        {
+            "description": "Rest or cross-training",
+            "totalDistance": 0
+        },
+        {
+            "description": "Recovery + speed [[ 7 * multiplier|number:0 ]] [[ units ]] w/ 8 x 100 m strides",
+            "totalDistance": 7
+        },
+        {
+            "description": "Medium-long run [[ 12 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 12
+        },
+        {
+            "description": "Recovery + speed [[ 5 * multiplier|number:0 ]] [[ units ]] w/ 6 x 100 m strides",
+            "totalDistance": 5
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "8K-10K tune-up race (total 9-11 mi/14-18 km)",
+            "totalDistance": 9
+        },
+        {
+            "description": "Long run [[ 17 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 17
+        },
+        {
+            "description": "Rest",
+            "totalDistance": 0
+        },
+        {
+            "description": "General aerobic + speed [[ 7 * multiplier|number:0 ]] [[ units ]] w/ 8 x 100 m strides",
+            "totalDistance": 7
+        },
+        {
+            "description": "Recovery [[ 4 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 4
+        },
+        {
+            "description": "VO2Max [[ 8 * multiplier|number:0 ]] [[ units ]] w/ 3 x 1,600 m @ 5K race pace; jog 50 to 90% interval time between",
+            "totalDistance": 8
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Recovery + speed [[ 6 * multiplier|number:0 ]] [[ units ]] w/ 8 x 100 m strides",
+            "totalDistance": 6
+        },
+        {
+            "description": "Medium-long run [[ 13 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 13
+        },
+        {
+            "description": "Rest",
+            "totalDistance": 0
+        },
+        {
+            "description": "Recovery [[ 7 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 7
+        },
+        {
+            "description": "Dress rehearsal [[ 7 * multiplier|number:0 ]] [[ units ]] w/ [[ 2 * multiplier|number:0 ]] [[ units ]] @ marathon race pace",
+            "totalDistance": 7
+        },
+        {
+            "description": "Recovery [[ 5 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 5
+        },
+        {
+            "description": "Recovery + speed [[ 5 * multiplier|number:0 ]] [[ units ]] w/ 6 x 100 m strides",
+            "totalDistance": 5
+        },
+        {
+            "description": "Recovery [[ 4 * multiplier|number:0 ]] [[ units ]]",
+            "totalDistance": 4
+        },
+        {
+            "description": "Goal marathon 26.2mi",
+            "totalDistance": 26.2
+        }]
+}
