@@ -1,4 +1,75 @@
 # Stride
+
+## Open the app
+
+**GitHub Pages:** https://spekn.github.io/marathon-app/
+
+The GitHub Pages build runs without a ChatGPT account or ChatGPT Sites runtime. The planner, pace calculator, workout editor, weekly hill/club adjustments, manual logs, activity backup restore, and power views run in your browser. Training records are stored on this device. Use **Settings → Export my data / Restore backup** to move them between devices or from an existing Stride backup. Clearing browser data removes local records. The public website does not publish your training records.
+
+To install on your phone, open the Pages URL in Safari/Chrome and choose **Add to Home Screen**. App files are cached after the first online visit for offline use. Browser storage and backend-session access remain device-specific.
+
+GitHub Pages cannot run the integration server. Live Garmin pulls, workout sending, and Stryd pulls need the optional standalone backend below. Their credentials are never requested or sent while in local-only mode. Existing activity data restored from a backup remains viewable locally. This limitation is shown in Settings.
+
+### Build and deploy GitHub Pages
+
+Requires Node.js 22 or later; there are no runtime npm dependencies.
+
+```sh
+npm run build:pages
+```
+
+The static output is `dist/pages`. It contains no worker server, credentials, runtime data, `.openai` files, or Sites access headers. All asset paths are relative so `/marathon-app/` works correctly.
+
+The repository's **Deploy Stride to GitHub Pages** workflow builds and tests the project, uploads `dist/pages`, and deploys it on pushes to `main`. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** if automatic setup is refused. Future pushes deploy automatically. No GitHub Pages runtime secrets are needed.
+
+## Standalone backend
+
+For Garmin/Stryd sync independent of ChatGPT Sites, deploy the included backend to your own Cloudflare Workers account. This is separate from activating GitHub Pages and has not been deployed automatically. It uses Cloudflare R2, a private access key, and the same encrypted integration adapters; there is no ChatGPT sign-in requirement. The frontend remains at GitHub Pages.
+
+1. Clone the repository locally and sign in to your Cloudflare account:
+
+   ```sh
+   npm run build:backend
+   npx wrangler login
+   npx wrangler r2 bucket create stride-marathon-data
+   ```
+
+2. Set two secrets. Generate each value locally and paste it at the corresponding Wrangler prompt. Keep them out of source control and chat:
+
+   ```sh
+   # Generate a random backend access key; retain it for the app's Settings.
+   node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
+   npx wrangler secret put APP_ACCESS_TOKEN
+
+   # Generate a separate base64 32-byte encryption key.
+   node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+   npx wrangler secret put CREDENTIAL_ENCRYPTION_KEY
+   ```
+
+3. Confirm `wrangler.jsonc` has `FRONTEND_URL` set to `https://spekn.github.io/marathon-app/`, then deploy:
+
+   ```sh
+   npx wrangler deploy
+   ```
+
+4. In the GitHub Pages app, open **Settings → Independent backend**, enter your deployed HTTPS Worker origin (no path) and your `APP_ACCESS_TOKEN`, then connect. The browser keeps this key in session storage only; re-enter it after the browser session ends. The backend verifies the key and restricts CORS to your frontend origin.
+
+5. Configure Garmin/Stryd inside the connected app. For Garmin publishing, register **your Worker origin + `/api/garmin/callback`** with your approved developer application. The OAuth flow returns to the GitHub Pages frontend. Provider credentials and tokens are encrypted in your R2 bucket.
+
+The standalone backend is single-user. Its access key grants access to the owner's records, so keep it private. Tokens from the old hosting environment are not automatically transferred. Restore a Stride data backup after connecting if you want to migrate records. Retain the encryption key; replacing it without migrating encrypted credentials requires reconnecting providers.
+
+### Verify both builds
+
+```sh
+npm run build:pages
+npm run build:backend
+npm test
+```
+
+## Original implementation notes
+
+The notes below describe the initial server-backed version and integration behavior. `.openai/hosting.json` and the original Worker build remain as source provenance; the GitHub Pages app and standalone backend do not call the Sites hosting service. The existing original deployment is not modified by the GitHub Pages workflow.
+
 Private marathon training app: Pfitzinger 18-week 55–70 mi plan, 21 March 2027; 36:00 10K fitness; km display. Dependency-free browser ES modules and Cloudflare Worker, with per-user R2 state and AES-GCM encrypted Garmin credentials. Hosted access is owner-private through Sites.
 
 ## Develop / validate

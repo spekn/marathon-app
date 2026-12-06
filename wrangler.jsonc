@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stride-marathon-api",
+  "main": "dist/standalone/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    "FRONTEND_URL": "https://spekn.github.io/marathon-app/"
+  },
+  "r2_buckets": [
+    {"binding": "BUCKET", "bucket_name": "stride-marathon-data"}
+  ]
+}
