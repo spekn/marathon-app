@@ -4,7 +4,7 @@
 
 **GitHub Pages:** https://spekn.github.io/marathon-app/
 
-The GitHub Pages build runs without a ChatGPT account or ChatGPT Sites runtime. The planner, pace calculator, workout editor, weekly hill/club adjustments, manual logs, activity backup restore, and power views run in your browser. Training records are stored on this device. Use **Settings → Export my data / Restore backup** to move them between devices or from an existing Stride backup. Clearing browser data removes local records. The public website does not publish your training records.
+The GitHub Pages build runs without a ChatGPT account or ChatGPT Sites runtime. The planner, pace calculator, workout editor, weekly hill/club adjustments, manual logs, activity backup restore, and power views run in your browser. Training records are stored on this device. Use **Settings → Export backup / Restore backup** to move them between devices or from an existing Stride backup. Clearing browser data removes local records. The public website does not publish your training records.
 
 To install on your phone, open the Pages URL in Safari/Chrome and choose **Add to Home Screen**. App files are cached after the first online visit for offline use. Browser storage and backend-session access remain device-specific.
 
@@ -52,19 +52,27 @@ For Garmin/Stryd sync independent of ChatGPT Sites, deploy the included backend 
    npx wrangler deploy
    ```
 
-4. In the GitHub Pages app, open **Settings → Independent backend**, enter your deployed HTTPS Worker origin (no path) and your `APP_ACCESS_TOKEN`, then connect. The browser keeps this key in session storage only; re-enter it after the browser session ends. The backend verifies the key and restricts CORS to your frontend origin.
+4. In the GitHub Pages app, open **Settings → Connections → Sync backend**, enter your deployed HTTPS Worker origin (no path) and your `APP_ACCESS_TOKEN`, then connect. The browser keeps this key in session storage only; re-enter it after the browser session ends. The backend verifies the key and restricts CORS to your frontend origin.
 
 5. Configure Garmin/Stryd inside the connected app. For Garmin publishing, register **your Worker origin + `/api/garmin/callback`** with your approved developer application. The OAuth flow returns to the GitHub Pages frontend. Provider credentials and tokens are encrypted in your R2 bucket.
 
 The standalone backend is single-user. Its access key grants access to the owner's records, so keep it private. Tokens from the old hosting environment are not automatically transferred. Restore a Stride data backup after connecting if you want to migrate records. Retain the encryption key; replacing it without migrating encrypted credentials requires reconnecting providers.
 
-### Verify both builds
+## Develop and test
 
 ```sh
-npm run build:pages
-npm run build:backend
-npm test
+npm install            # playwright-core, for the browser tests only
+npm run dev            # build and open http://localhost:4173
+npm test               # build everything, then run the unit and API tests
+npm run test:browser   # run the built app in your installed Chrome (BROWSER_CHANNEL=msedge for Edge)
 ```
+
+- `app.js` starts the app and routes events. Buttons name their handler in `data-action`.
+- `ui/` holds the screens and dialogs, `ui/store.js` the saved state and cached plan values, and `styles.css` all styling.
+- `core.js`, `planner.js` and `power.js` hold the training logic shared with the Worker.
+- `runtime/pages.js` (local storage or standalone backend) and `runtime/server.js` (same-origin API) are the only difference between the two builds. The build copies one of them to `ui/runtime.js`; no source text is rewritten.
+
+Sync and send buttons only appear once Garmin or Stryd is connected.
 
 ## Original implementation notes
 

@@ -11,6 +11,19 @@ export function steps(w,seconds){const z=zones(seconds),out=[];const add=(name,m
 if(w.intervals){const {count,meters}=w.intervals,recSeconds=Math.round(meters/1000*z.vo2[0]*.7);const recMeters=recSeconds/(z.ga[1]/1000);const balance=w.meters-count*meters-(count-1)*recMeters;if(balance<1000)throw Error('Total distance is too short for these intervals and recovery.');add('Warm-up',balance*.6,'ga');for(let i=0;i<count;i++){add('Rep '+(i+1),meters,'vo2');if(i<count-1)out.push({name:'Jog recovery',seconds:recSeconds,meters:recMeters,estimated:true,type:'recovery',target:null})}add('Cool-down',balance*.4,'ga');}
 else if(w.qualityMeters){const balance=w.meters-w.qualityMeters;if(balance<0)throw Error('Total distance must include the quality portion.');if(w.type==='mp'){add('Easy running',balance,'long');add('Marathon pace',w.qualityMeters,'mp')}else{add('Warm-up',balance*.6,'ga');add('Threshold',w.qualityMeters,'lt');add('Cool-down',balance*.4,'ga')}}
 else if(w.strides){const rec=100,reps=w.strides,base=w.meters-reps*100-(reps-1)*rec;if(base<0)throw Error('Total distance is too short for strides.');add('Easy running',base,w.type);for(let i=0;i<reps;i++){add('Stride '+(i+1),100,'strides');if(i<reps-1)add('Easy recovery',rec,'recovery')}}else add(w.name,w.meters,w.type);return out}
+const plainStepName=s=>s.name.replace(/ · rep \d+$/,'').replace(/^(Stride|Rep|Uphill threshold) \d+/,'$1');
+// Collapses alternating work/recovery steps into one repeat block, for display only.
+export function groupSteps(list){
+  const key=s=>s&&[plainStepName(s),s.type,s.seconds||0,Math.round(s.meters)].join('|'),out=[];
+  for(let i=0;i<list.length;){
+    const work=list[i],rest=list[i+1];
+    let count=1;
+    if(rest&&key(rest)!==key(work))while(key(list[i+2*count-1])===key(rest)&&key(list[i+2*count])===key(work))count++;
+    out.push({...work,name:plainStepName(work),count,...(count>1?{rest}:{})});
+    i+=2*count-1;
+  }
+  return out;
+}
 export function estimate(w,seconds){return steps(w,seconds).reduce((a,s)=>a+(s.seconds||s.meters/1000*(s.target?(s.target[0]+s.target[1])/2:zones(seconds).ga[1])),0)}
 export function garminWorkout(w,seconds){if(w.double)throw Error('Export the AM and PM sessions separately.');return {workoutName:'Stride · '+w.name,sport:'RUNNING',description:w.description,segments:[{segmentOrder:1,sport:'RUNNING',steps:steps(w,seconds).map((s,i)=>({stepOrder:i+1,type:'WorkoutStep',intensity:s.name==='Warm-up'?'WARMUP':s.name==='Cool-down'?'COOLDOWN':s.type==='recovery'?'RECOVERY':'ACTIVE',description:s.name,durationType:s.seconds?'TIME':'DISTANCE',durationValue:Math.round(s.seconds||s.meters),durationValueType:s.seconds?null:'METER',targetType:s.target?'PACE':'OPEN',...(s.target?{targetValueLow:1000/s.target[1],targetValueHigh:1000/s.target[0]}:{})}))}]}}
 export function runningActivity(a){return /running|trail_running|treadmill/i.test(a.activityType?.typeKey||'')}

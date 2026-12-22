@@ -1,2 +1,33 @@
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import * as core from '../core.js';import * as power from '../power.js';import * as planner from '../planner.js';
-test('all views and 126 workout dialogs render with real plan data',async()=>{const elements=new Map(),listeners={};function element(s){if(!elements.has(s))elements.set(s,{innerHTML:'',textContent:'',hidden:false,open:false,dataset:{},classList:{toggle(){}},addEventListener(){},showModal(){this.open=true},close(){this.open=false}});return elements.get(s)}const source=JSON.parse(fs.readFileSync('plan-source.json'));const context={CORE:core,POWER:power,PLANNER:planner,console,Intl,Date,URL,URLSearchParams,Map,Math,JSON,Number,String,Blob,structuredClone,setTimeout,clearTimeout,location:{origin:'https://stride.test',href:'https://stride.test/',pathname:'/'},history:{replaceState(){}},document:{querySelector:element,addEventListener(n,fn){listeners[n]=fn}},window:{scrollTo(){}},fetch:async path=>({ok:true,json:async()=>path==='/plan.json'?source:{state:null,revision:null,connection:{personal:false,training:false,storage:true}}})};const code=fs.readFileSync('app.js','utf8').replace("import {suggestStrydMatch} from '/power.js';","const {suggestStrydMatch}=POWER;").replace("import {WEEK_OPTIONS,weekAdvice,defaultClubConfig,buildWeekOption,scheduleWarnings,workoutLocked} from '/planner.js';","const {WEEK_OPTIONS,weekAdvice,defaultClubConfig,buildWeekOption,scheduleWarnings,workoutLocked}=PLANNER;").replace(/^import ([^;]+);/,"const {DEFAULTS,isoAdd,pace,duration,zones,makePlan,steps,estimate,suggestMatch}=CORE;");await vm.runInNewContext('(async()=>{'+code+'})()',context);assert.match(element('#content').innerHTML,/Make every run count/);for(const view of ['plan','progress','power','paces','settings','today']){await listeners.click({target:{closest:()=>({dataset:{go:view}})}});assert.ok(element('#content').innerHTML.length>500,view);assert.ok(!element('#content').innerHTML.includes('undefined'),view)}for(let n=0;n<18;n++){await listeners.click({target:{closest:()=>({dataset:{adjustWeek:String(n)}})}});assert.match(element('#workoutdialog').innerHTML,/Apply to this week/);assert.ok(!element('#workoutdialog').innerHTML.includes('NaN'));for(const opt of ['original','mon-speed','tue-threshold'])await listeners.click({target:{closest:()=>({dataset:{weekOption:opt,optionWeek:String(n)}})}})}for(let i=0;i<126;i++){await listeners.click({target:{closest:()=>({dataset:{workout:'p'+i}})}});assert.match(element('#workoutdialog').innerHTML,/Save workout/);assert.ok(!element('#workoutdialog').innerHTML.includes('NaN'),'p'+i)}});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadApp, VIEWS} from './fake-dom.mjs';
+
+test('server build renders every view, club option and all 126 workout dialogs', async () => {
+  const app = await loadApp('dist/web', path => {
+    assert.equal(path, '/api/state');
+    return {state: null, revision: null, connection: {personal: false, training: false, storage: true}};
+  });
+  assert.match(app.html('#content'), /days to go/);
+  for (const view of VIEWS) {
+    await app.click('go', {view});
+    assert.ok(app.html('#content').length > 500, view);
+    assert.doesNotMatch(app.html('#content'), /undefined|NaN/, view);
+  }
+  assert.match(app.html('#content'), /id="personalform"/);
+  assert.match(app.html('#content'), /id="strydform"/);
+  for (let n = 0; n < 18; n++) {
+    await app.click('open-club', {week: String(n)});
+    assert.match(app.html('#dialog'), /Apply to this week/);
+    assert.doesNotMatch(app.html('#dialog'), /undefined|NaN/);
+    for (const option of ['original', 'mon-speed', 'tue-threshold']) {
+      await app.click('choose-club', {option, week: String(n)});
+      assert.doesNotMatch(app.html('#dialog'), /undefined|NaN/);
+    }
+  }
+  for (let i = 0; i < 126; i++) {
+    app.element('#dialog').innerHTML = '';
+    await app.click('open-workout', {workout: 'p' + i});
+    assert.match(app.html('#dialog'), /id="workoutform"/, 'p' + i);
+    assert.doesNotMatch(app.html('#dialog'), /undefined|NaN/, 'p' + i);
+  }
+});

@@ -20,10 +20,9 @@ jobs:
           node-version: '22'
       - name: Build and verify
         run: |
-          npm run build
-          npm run build:pages
-          npm run build:backend
+          npm ci
           npm test
+          npm run test:browser
       - uses: actions/configure-pages@v5
         with:
           enablement: true

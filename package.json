@@ -4,8 +4,16 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/*.test.mjs",
     "build:pages": "node scripts/build-pages.mjs",
-    "build:backend": "node scripts/build-standalone.mjs"
+    "build:backend": "node scripts/build-standalone.mjs",
+    "build:all": "npm run build:pages && npm run build:backend",
+    "dev": "npm run build:pages && node scripts/serve.mjs dist/pages 4173",
+    "pretest": "npm run build:all",
+    "test": "node --test tests/*.test.mjs",
+    "pretest:browser": "npm run build:pages",
+    "test:browser": "node --test tests/browser/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

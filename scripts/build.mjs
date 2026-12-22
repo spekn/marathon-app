@@ -1,10 +1,25 @@
 import fs from 'node:fs';
-const manifest=JSON.parse(fs.readFileSync('.openai/hosting.json'));
-const assets={'/index.html':{body:fs.readFileSync('app.html','utf8'),type:'text/html; charset=utf-8'},'/app.js':{body:fs.readFileSync('app.js','utf8'),type:'text/javascript; charset=utf-8'},'/core.js':{body:fs.readFileSync('core.js','utf8'),type:'text/javascript; charset=utf-8'},'/plan.json':{body:fs.readFileSync('plan-source.json','utf8'),type:'application/json'},'/manifest.webmanifest':{body:JSON.stringify({name:'Stride · Marathon training',short_name:'Stride',start_url:'/',display:'standalone',background_color:'#f7f8f5',theme_color:'#24352d',icons:[{src:'/icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any'}]}),type:'application/manifest+json'},'/icon.svg':{body:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#24352d"/><path d="M45 140L105 48h43l-60 92z" fill="#d4ec9a"/></svg>',type:'image/svg+xml'}};
-assets['/power.js']={body:fs.readFileSync('power.js','utf8'),type:'text/javascript; charset=utf-8'};
-assets['/planner.js']={body:fs.readFileSync('planner.js','utf8'),type:'text/javascript; charset=utf-8'};
-const planner=fs.readFileSync('planner.js','utf8').replace(/^import .*;$/mg,'').replaceAll('export ','');
-const power=fs.readFileSync('power.js','utf8').replaceAll('export ','');
-const stryd=fs.readFileSync('worker/stryd.js','utf8');
-const core=fs.readFileSync('core.js','utf8').replaceAll('export ','');
-fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('dist/.openai',{recursive:true});fs.writeFileSync('dist/.openai/hosting.json',JSON.stringify(manifest));fs.writeFileSync('dist/server/index.js','const ASSETS='+JSON.stringify(assets)+';\nconst PLAN='+fs.readFileSync('plan-source.json','utf8')+';\n'+core+'\n'+power+'\n'+planner+'\n'+stryd+'\n'+fs.readFileSync('worker/server.js','utf8'));console.log('Built Worker with '+Object.keys(assets).length+' embedded assets.');
+import path from 'node:path';
+import {buildFrontend} from './frontend.mjs';
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json',
+};
+const assets = {};
+for (const file of buildFrontend({out: 'dist/web', runtime: 'server'})) {
+  assets['/' + file] = {body: fs.readFileSync('dist/web/' + file, 'utf8'), type: TYPES[path.extname(file)]};
+}
+
+// The Worker is a single script, so shared modules are inlined without their import/export syntax.
+const inline = file => fs.readFileSync(file, 'utf8').replace(/^import .*;\r?$/mg, '').replaceAll('export ', '');
+const plan = fs.readFileSync('plan-source.json', 'utf8');
+fs.mkdirSync('dist/server', {recursive: true});
+fs.mkdirSync('dist/.openai', {recursive: true});
+fs.writeFileSync('dist/.openai/hosting.json', JSON.stringify(JSON.parse(fs.readFileSync('.openai/hosting.json', 'utf8'))));
+fs.writeFileSync('dist/server/index.js', [
+  `const ASSETS=${JSON.stringify(assets)};`, `const PLAN=${plan};`,
+  inline('core.js'), inline('power.js'), inline('planner.js'),
+  fs.readFileSync('worker/stryd.js', 'utf8'), fs.readFileSync('worker/server.js', 'utf8'),
+].join('\n'));
+console.log('Built Worker with ' + Object.keys(assets).length + ' embedded assets.');
