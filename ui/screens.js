@@ -1,11 +1,8 @@
-// Today, Plan and Progress.
-import {duration, estimate, pace, zones} from '../core.js';
-import {store, plan, weekStats, adviceFor, bounds, currentWeek, daysToRace, actual, isSkipped, linkedStryd} from './store.js';
-import {esc, fmt, km, range, tag, phase, pageHead, stepLine, watts, OPTION_NAMES} from './format.js';
+// Today and Plan.
+import {estimate, zones} from '../core.js';
+import {store, plan, weekStats, adviceFor, bounds, currentWeek, daysToRace, actual, isSkipped, WEEKS} from './store.js';
+import {esc, fmt, km, range, tag, phase, pageHead, stepLine, OPTION_NAMES} from './format.js';
 import {weekCard} from './week.js';
-import {powerSection} from './power.js';
-
-const WEEKS = Array.from({length: 18}, (_, n) => n);
 
 function nextRun() {
   const runs = plan().filter(w => w.meters).sort((a, b) => a.date.localeCompare(b.date));
@@ -36,38 +33,3 @@ function weekRow(n) {
 
 export const planScreen = () => pageHead('Plan', `18 weeks · ${fmt(bounds(0)[0])} – ${fmt(store.state.settings.raceDate, {day: 'numeric', month: 'short', year: 'numeric'})}`, '<button class="btn" data-action="export-calendar">Export calendar</button>')
   + weekCard(store.week) + `<section class="card weeklist" aria-label="All weeks">${WEEKS.map(weekRow).join('')}</section>`;
-
-function distanceChart() {
-  const max = Math.max(...WEEKS.flatMap(n => [weekStats(n).planned, weekStats(n).actual]));
-  return `<section class="card pad"><div class="cardhead"><h2>Weekly distance</h2><span class="legend"><i class="planned"></i>Planned <i class="fill"></i>Completed</span></div>
-    <div class="chart">${WEEKS.map(n => {
-      const s = weekStats(n);
-      return `<div class="col${n === currentWeek() ? ' now' : ''}" tabindex="0" data-tip="Week ${n + 1}: ${km(s.actual)} of ${km(s.planned)} km">
-        <i class="planned" style="height:${s.planned / max * 100}%"></i><i class="fill" style="height:${s.actual / max * 100}%"></i><span>${n + 1}</span></div>`;
-    }).join('')}</div></section>`;
-}
-
-function activityRow(a) {
-  const power = linkedStryd(a.id)?.averagePower, near = plan().filter(w => w.meters && Math.abs(Date.parse(w.date) - Date.parse(a.date)) <= 7 * 86400000);
-  const facts = [fmt(a.date), duration(a.seconds), a.meters ? pace(a.seconds / (a.meters / 1000)) + ' /km' : null, a.hr ? a.hr + ' bpm' : null, power != null ? watts(power) : null];
-  return `<div class="activity"><div><strong>${esc(a.name)}</strong><p class="muted">${facts.filter(Boolean).join(' · ')}</p></div><span class="num">${km(a.meters)} km</span>
-    <label><span class="sr">Planned workout</span><select data-link="${esc(a.id)}"><option value="">Unplanned run</option>
-      ${near.map(w => `<option value="${w.id}" ${store.state.links[a.id] === w.id ? 'selected' : ''}>${fmt(w.date)} · ${esc(w.name)} · ${km(w.meters)} km</option>`).join('')}</select></label></div>`;
-}
-
-function loggedRow(w) {
-  const log = store.state.logs[w.id];
-  return `<button class="activity" data-action="open-workout" data-workout="${w.id}"><div><strong>${esc(w.name)}</strong><p class="muted">${fmt(w.date)}${log.seconds ? ` · ${duration(log.seconds)} · ${pace(log.seconds / (log.meters / 1000))} /km` : ''} · Logged by hand</p></div>
-    <span class="num">${km(log.meters)} km</span>${tag(w)}</button>`;
-}
-
-export function progressScreen() {
-  const {activities, logs, links} = store.state, linked = new Set(Object.values(links));
-  const logged = plan().filter(w => logs[w.id]?.status === 'completed' && !linked.has(w.id));
-  const rows = [...activities.map(a => ({date: a.date, html: activityRow(a)})), ...logged.map(w => ({date: w.date, html: loggedRow(w)}))].sort((a, b) => b.date.localeCompare(a.date));
-  const total = WEEKS.reduce((s, n) => s + weekStats(n).actual, 0), longest = Math.max(0, ...activities.map(a => a.meters), ...logged.map(w => logs[w.id].meters));
-  return pageHead('Progress', `<strong>${km(total)} km</strong> run · <strong>${plan().filter(w => actual(w)).length}</strong> planned workouts done · longest <strong>${km(longest)} km</strong>`)
-    + distanceChart()
-    + `<section class="card pad"><h2>Runs</h2>${rows.map(r => r.html).join('') || '<p class="muted">No runs yet. Open a workout to log one.</p>'}</section>`
-    + powerSection();
-}

@@ -130,6 +130,47 @@ test('a backup made before the redesign restores, and exports again', async t =>
   await page.getByText('Morning <b>run</b>').waitFor();
 });
 
+const garminRun = (id, date, km, zones, load, more = {}) => ({activityId: id, activityName: 'Run ' + id, activityType: {typeKey: 'running'}, startTimeLocal: date + ' 08:00:00', startTimeGMT: date + ' 07:00:00',
+  distance: km * 1000, duration: km * 300, averageHR: 140, activityTrainingLoad: load, ...Object.fromEntries(zones.map((s, i) => ['hrTimeInZone_' + (i + 1), s])), ...more});
+const importRuns = (page, runs) => page.locator('#garminfile').setInputFiles({name: 'runs.json', mimeType: 'application/json', buffer: Buffer.from(typeof runs === 'string' ? runs : JSON.stringify(runs))});
+
+test('importing Garmin runs shows every zone and load, without duplicates or lost logs', async t => {
+  const logs = {p36: {status: 'completed', meters: 13000, seconds: 3900, notes: 'Mine'}};
+  const page = await open(t, {state: {...blank, logs}});
+  await go(page, 'Progress');
+  const runs = [garminRun(1, '2026-12-21', 5, [100, 200, 300, 250, 150], 90), garminRun(2, '2026-12-22', 13.1, [0, 0, 0, 0, 0], 60), garminRun(3, '2026-12-15', 20, [900, 100, 0, 0, 0], 400),
+    garminRun(4, '2026-10-20', 10, [500, 0, 0, 0, 0], 100), garminRun(5, '2025-06-01', 10, [500, 0, 0, 0, 0], 100), garminRun(6, '2026-12-20', 40, [500, 0, 0, 0, 0], 100, {activityType: {typeKey: 'cycling'}})];
+  await importRuns(page, runs);
+  await page.getByText('4 new runs imported').waitFor();
+  assert.deepEqual(await page.locator('.zones strong').allTextContents(), ['10%', '20%', '30%', '25%', '15%']);
+  await page.getByText('1 run has no heart rate data.').waitFor();
+  assert.equal(await page.locator('.weekdetail .facts dd').first().textContent(), '18.1 km', 'the logged run is not counted twice');
+  await importRuns(page, runs);
+  await page.getByText('0 new runs imported, 4 updated').waitFor();
+  const state = await saved(page);
+  assert.equal(state.activities.length, 4);
+  assert.deepEqual(state.logs, logs);
+  assert.equal(state.links[2], 'p36');
+  await page.locator('[data-chart=zones][data-week="4"]').click();
+  await page.getByRole('heading', {name: /^Week 5/}).waitFor();
+  assert.deepEqual(await page.locator('.zones strong').allTextContents(), ['90%', '10%', '0%', '0%', '0%']);
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.week), '4');
+  await page.getByRole('button', {name: 'Next week'}).click();
+  await page.getByRole('heading', {name: /^Week 6.*so far/}).waitFor();
+});
+
+test('a wrong Garmin file changes nothing', async t => {
+  const page = await open(t);
+  await go(page, 'Progress');
+  for (const wrong of ['not json', '{"version":1}', '[{"name":"x"}]']) {
+    await importRuns(page, wrong);
+    await page.getByText('Choose the runs.json file').waitFor();
+  }
+  await importRuns(page, [garminRun(1, '2025-01-01', 5, [1, 1, 1, 1, 1], 9)]);
+  await page.getByText('No runs since 19 Oct').waitFor();
+  assert.equal(await saved(page), undefined);
+});
+
 test('opens offline after the first visit', async t => {
   const page = await open(t);
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
@@ -147,7 +188,7 @@ test('Today fits one desktop screen', async t => {
 
 for (const width of [360, 390, 768, 1024, 1440]) {
   test(`text is readable and nothing overflows at ${width} px`, async t => {
-    const activities = [{id: 'g1', name: 'A long activity name '.repeat(6), date: '2026-12-21', meters: 8000, seconds: 2400, hr: 140}];
+    const activities = [{id: 'g1', name: 'A long activity name '.repeat(6), date: '2026-12-21', meters: 8000, seconds: 2400, hr: 140, zones: [600, 900, 400, 300, 200], load: 1234}, {id: 'g2', name: 'Earlier', date: '2026-11-20', meters: 60000, seconds: 30000, hr: 130, zones: [1, 9000, 0, 0, 0], load: 900}];
     const strydActivities = [{id: 's1', name: 'Power run', date: '2026-12-21', startedAt: '2026-12-21T08:00:00Z', meters: 8000, seconds: 2400, averagePower: 250, maxPower: 320, criticalPower: 290, rss: 60}];
     const page = await open(t, {width, state: {...blank, activities, strydActivities}});
     const check = label => page.evaluate(label => {

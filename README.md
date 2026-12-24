@@ -74,6 +74,12 @@ npm run test:browser   # run the built app in your installed Chrome (BROWSER_CHA
 
 Sync and send buttons only appear once Garmin or Stryd is connected.
 
+### Weekly progress from Garmin
+
+**Progress → Import Garmin runs** reads a `runs.json` file: a JSON list of activities as returned by Garmin's activity search. It works without the backend, and the runs stay in the browser. Runs from four weeks before the plan onwards are kept, so the load average is complete from week 1. Importing again adds new runs and updates existing ones.
+
+Each week shows distance, time, time in each of the five heart rate zones, and training load. Zones and load are Garmin's own values; time below zone 1 is not counted.
+
 ## Original implementation notes
 
 The notes below describe the initial server-backed version and integration behavior. `.openai/hosting.json` and the original Worker build remain as source provenance; the GitHub Pages app and standalone backend do not call the Sites hosting service. The existing original deployment is not modified by the GitHub Pages workflow.

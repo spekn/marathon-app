@@ -3,15 +3,16 @@ import {DEFAULTS} from './core.js';
 import {createRuntime, offline} from './ui/runtime.js';
 import {store, shell, $, api, change, toast, todayISO, currentWeek, plan} from './ui/store.js';
 import {esc, icon, km} from './ui/format.js';
-import {todayScreen, planScreen, progressScreen} from './ui/screens.js';
+import {todayScreen, planScreen} from './ui/screens.js';
 import {enableDragging, isDragging} from './ui/drag.js';
 import * as dialog from './ui/dialog.js';
 import * as week from './ui/week.js';
 import * as workoutDialog from './ui/workout.js';
+import * as progress from './ui/progress.js';
 import * as settings from './ui/settings.js';
 import * as sync from './ui/sync.js';
 
-const SCREENS = {today: ['Today', todayScreen], plan: ['Plan', planScreen], progress: ['Progress', progressScreen], settings: ['Settings', settings.settingsScreen]};
+const SCREENS = {today: ['Today', todayScreen], plan: ['Plan', planScreen], progress: ['Progress', progress.progressScreen], settings: ['Settings', settings.settingsScreen]};
 
 function connectionLabel() {
   const {mode, personal, training} = store.connection;
@@ -34,7 +35,7 @@ function exportCalendar() {
 }
 
 const actions = {
-  ...dialog.actions, ...week.actions, ...workoutDialog.actions, ...settings.actions, ...sync.actions,
+  ...dialog.actions, ...week.actions, ...workoutDialog.actions, ...progress.actions, ...settings.actions, ...sync.actions,
   go: b => shell.navigate(b.dataset.view),
   'select-week': b => { store.week = Number(b.dataset.week); shell.navigate('plan'); },
   'export-calendar': exportCalendar,
@@ -62,6 +63,7 @@ document.addEventListener('change', async e => {
   try {
     if (id === 'dropmode') store.dropMode = value;
     if (id === 'restore') await settings.restoreBackup(e.target);
+    if (id === 'garminfile') await sync.importGarminFile(e.target);
     if (dataset.link) await change(next => { if (value) next.links[dataset.link] = value; else delete next.links[dataset.link]; });
     if (dataset.strydlink) await change(next => {
       const links = next.strydLinks = next.strydLinks || {};
